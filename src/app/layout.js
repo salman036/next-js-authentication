@@ -1,12 +1,14 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter,  Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import RootProvider from "@/components/providers/RootProvider.provider";
+import { ThemeProvider } from "@/lib/context/Theme.Context";
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
+  variable: "--Inter",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const geistMono = Inter({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
@@ -18,12 +20,17 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
+    <RootProvider>
+      <ThemeProvider>
+        <html>
+          <body
+            style={{background: "#fff"}}
+            className={`${geistSans.variable} ${geistMono.variable} bg-[#fff] antialiased`}
+          >
+            {children}
+          </body>
+        </html>
+      </ThemeProvider>
+    </RootProvider>
   );
 }

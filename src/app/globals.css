@@ -21,6 +21,71 @@
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* color: var(--foreground); */
+  /* font-family: Arial, Helvetica, sans-serif; */
+}
+
+
+.container,
+.container-fluid {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-gutter);
+  padding-right: var(--container-gutter);
+}
+
+/* Full-width container (no max) */
+.container-fluid {
+  max-width: 100%;
+}
+
+/* Responsive fixed max-width container (Bootstrap 5 values) */
+.container {
+  max-width: 100%;
+}
+
+/* Breakpoints and corresponding max-widths */
+@media (min-width: 576px) {
+  .container { max-width: 540px; }
+}
+
+@media (min-width: 768px) {
+  .container { max-width: 720px; }
+}
+
+@media (min-width: 992px) {
+  .container { max-width: 960px; }
+}
+
+@media (min-width: 1200px) {
+  .container { max-width: 1140px; }
+}
+
+@media (min-width: 1400px) {
+  .container { max-width: 1320px; }
+}
+
+/* Optional: container-sm / md / lg / xl / xxl classes that behave like Bootstrap */
+.container-sm  { max-width: 540px; }
+.container-md  { max-width: 720px; }
+.container-lg  { max-width: 960px; }
+.container-xl  { max-width: 1140px; }
+.container-xxl { max-width: 1320px; }
+
+/* Ensure those scale down on smaller screens */
+@media (max-width: 575.98px) {
+  .container-sm, .container-md, .container-lg, .container-xl, .container-xxl { max-width: 100%; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .container-md, .container-lg, .container-xl, .container-xxl { max-width: 100%; }
+}
+
+.react-tel-input input {width: 100% !important; height: 50px !important;}
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: 100px 1fr 100px;
+  grid-template-rows: 100px 1fr 50px;
+  gap: 10px;
 }
